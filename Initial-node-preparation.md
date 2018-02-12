@@ -53,7 +53,7 @@ To use a Linux-level sub-interface for the infra VLAN, create an interface confi
 
 `MTU=1600`
 
-####Note:Make sure the parent interface has suitable MTU to allow MTU of 1600
+#### Note:Make sure the parent interface has suitable MTU to allow MTU of 1600
 
 ### DHCP options configuration
 
