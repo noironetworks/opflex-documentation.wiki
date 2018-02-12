@@ -57,6 +57,13 @@ The ML2 configuration /etc/neutron/plugins/ml2/ml2_conf.ini file also requires t
 
 `extension_drivers = apic_aim`
 
+If using VLAN Encapsulation, also make sure ml2_conf.ini has the range of the VLANS in the [ml2_type_vlan] section using the following line:
+
+`network_vlan_ranges = physnet1:1000:2000`
+
+Please make sure the above line is not present or commented out if using VXLAN encapsulation
+
+
 ### Step 5. Enable GBP heat plugin
 Enable the heat plugin for GBP. This is done by making sure the plugin_dirs in the DEFAULT section of /etc/heat/heat.conf file includes the GBP path:
 
