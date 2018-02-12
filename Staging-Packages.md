@@ -15,11 +15,15 @@ Once created, ensure that the owner of all files to be served in the repo is set
 chown command:
 
 `mv <release-archive-name> /var/www/html/opflex`
+
 `cd /var/www/html/opflex`
+
 `tar xvf <release-archive-name>`
+
 `createrepo /var/www/html/opflex`
+
 `cd ..`
+
 `chown –R apache:apache opflex`
 
-Step 4 The yum repo should now be prepared to be used by OpenStack servers, ensure the servers have IP connectivity
-to the Repo Server on their management/SSH interface.
+The yum repo should now be prepared to be used by OpenStack servers
