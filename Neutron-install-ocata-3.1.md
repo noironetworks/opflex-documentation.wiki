@@ -123,7 +123,7 @@ Create the /etc/neutron/conf.d/neutron-server/ml2_conf_cisco_apic.conf (Should I
 
 `default_ip_pool=192.168.0.0/16`
 
-If using IPv6, also add the IP versions and IPv6 pool to the above implicit policy, replace above section with:
+If using IPv6, add the IP versions and IPv6 pool to the above implicit policy, replace above section with:
 
 `[group_policy_implicit_policy]`
 
