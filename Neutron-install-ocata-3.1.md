@@ -45,4 +45,17 @@ Example:
 
 `service_plugins = group_policy,ncp,apic_aim_l3,metering.lbaas`
 
+### Step 4. ml2_conf.ini changes
+The ML2 configuration /etc/neutron/plugins/ml2/ml2_conf.ini file also requires the following changes to enable the correct mechanism, extension and type  driver for APIC, and  OpFlex as a new network type:
+
+`type_drivers = opflex,local,flat,vlan,gre,vxlan`
+
+`tenant_network_types = opflex`
+
+
+`mechanism_drivers = apic_aim`
+
+`extension_drivers = apic_aim`
+
+
 
