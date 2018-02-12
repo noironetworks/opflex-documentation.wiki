@@ -74,7 +74,9 @@ Enable the heat plugin for GBP. This is done by making sure the plugin_dirs in t
 Edit the /etc/neutron/dhcp_agent.ini file, make sure force_matadata is enabled and verify other values:
 
 `ovs_integration_bridge = br-int`
+
 `enable_isolated_metadata = True`
+
 `force_metadata = True`
 
 Note: The DHCP agent setting are only needed when using non optimized DHCP and metadata. Since optimized metadata and DHCP do not use the DHCP agent, these setting has no effect.
