@@ -4,7 +4,6 @@ The OpenStack nodes need to have a pointer added in their yum configuration to a
 
 
 `[opflex]`
-
 `name=opflex repo`
 
 `baseurl=http://<ip address>/opflex`
