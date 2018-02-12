@@ -22,6 +22,8 @@ With this configuration in place, check to see if the repo is working properly a
 
 ### 2. Opflex interface configuration
 
+### Interface DHCP Configuration
+
 The OpenStack Neutron and Compute servers require an ACI-connected network interface configured for 802.1Q VLAN tagged traffic matching the Infrastructure (infra) VLAN of the ACI fabric. This interface can be configured as a Linux sub-interface in the operating system, or the tagging function can be offloaded to a virtual NIC (vNIC), if using Cisco UCS servers with Cisco VIC cards. If using a Cisco VIC card, disable the local LLDP functions on the VIC. For detailed information on configuring Cisco C-Series servers for VPC connections to ACI using Cisco VIC cards with VLAN tagging, see Manually Configure the Host vPC, on page 49.
 
 Note
@@ -50,3 +52,35 @@ To use a Linux-level sub-interface for the infra VLAN, create an interface confi
 `ONPARENT=yes`
 
 `MTU=1600`
+
+### DHCP options configuration
+
+Create the /etc/dhcp/dhclient-eth0.4093.conf file with the following content and insert the MAC address of the Ethernet interface for each server on the first line of the file:
+
+Example:
+
+`send dhcp-client-identifier 01:<mac-address of infra VLAN interface>;`
+
+`request subnet-mask, domain-name, domain-name-servers, host-name;`
+
+`send host-name <server-host-name>;`
+
+`option rfc3442-classless-static-routes code 121 = array of unsigned integer 8;`
+
+`option ms-classless-static-routes code 249 = array of unsigned integer 8;`
+
+`option wpad code 252 = string;`
+
+`also request rfc3442-classless-static-routes;`
+
+`also request ms-classless-static-routes;`
+
+`also request static-routes;`
+
+`also request wpad;`
+
+`also request ntp-servers;`
+
+
+ifdown eth1
+ifup eth1
