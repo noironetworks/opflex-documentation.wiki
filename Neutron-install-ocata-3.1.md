@@ -32,4 +32,17 @@ Disable the L3 service and default openvswitch agent on the Neutron server(s) us
 
 `python-gbpclient`
 
+### Step 3. neutron.conf changes
+Once the package installation completes, the /etc/neutron/neutron.conf file needs to be updated to point to the APIC for networking services. Edit the existing list of core and service plugins in the file and with:
+
+`core_plugin=ml2plus`
+
+`service_plugins=apic_aim_l3,group_policy,ncp`
+
+note: You need to be cautious not to remove services that do not clash with services required by this plugin. For example, if lbaas and/or metering service is enabled you need to make sure it stays enabled as shown in below example.
+
+Example:
+
+`service_plugins = group_policy,ncp,apic_aim_l3,metering.lbaas`
+
 
