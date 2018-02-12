@@ -2,4 +2,4 @@ This page contains instructions for installing opflex plugin on Ocata with ACI R
 
 ###Steps
 1. [Staging packages](https://github.com/noironetworks/opflex-documentation/wiki/Staging-Packages)
-2. [Initial node preparation]
+2. [Initial node preparation](https://github.com/noironetworks/opflex-documentation/wiki/Initial-node-preparation)
