@@ -12,5 +12,24 @@ Disable the L3 service and default openvswitch agent on the Neutron server(s) us
 
 `systemctl disable neutron-openvswitch-agent`
 
+### Step 2. Install necessary packages
+
+`aci-integration-module`
+
+`acitoolkit  `
+                 
+`apicapi`
+
+`neutron-opflex-agent`
+
+`openstack-dashboard-gbp`
+
+`openstack-heat-gbp`
+
+`openstack-neutron-gbp`
+
+`python-django-horizon-gbp`
+
+`python-gbpclient`
 
 
