@@ -19,7 +19,7 @@ With this configuration in place, check to see if the repo is working properly a
 
 `yum makecache`
 
-#### Note: if you are using a proxy with yum configuration, you may need to add "proxy=_none_" to the above repo file
+#### Note: if you are using a proxy with yum configuration, you may need to add "proxy=\_none\_" to the above repo file
 
 ### 2. Opflex interface configuration
 
