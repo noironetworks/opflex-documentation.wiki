@@ -1,1 +1,1 @@
-Preparing Controller/Neutron server
+Neutron/Controller node preparation
