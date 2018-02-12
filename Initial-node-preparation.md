@@ -81,6 +81,20 @@ Example:
 
 `also request ntp-servers;`
 
+### Create route file
 
-ifdown eth1
-ifup eth1
+A multicast route needs to be applied specifically to the opflex infrastructure VLAN interface. This is done by creating /etc/sysconfig/network-scripts/route-eth0.4093 file with the following content:
+
+`ADDRESS0=224.0.0.0`
+
+`NETMASK0=240.0.0.0`
+
+`GATEWAY0=0.0.0.0`
+
+`METRIC0=1000`
+
+To make sure the opfex interface gets an IP address bounce the interface
+
+`ifdown eth1`
+
+`ifup eth1`
