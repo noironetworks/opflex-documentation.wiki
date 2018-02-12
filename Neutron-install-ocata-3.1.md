@@ -123,5 +123,21 @@ Create the /etc/neutron/conf.d/neutron-server/ml2_conf_cisco_apic.conf (Should I
 
 `default_ip_pool=192.168.0.0/16`
 
+If using IPv6, also add the IP versions and IPv6 pool to the above implicit policy, replace above section with:
+
+`[group_policy_implicit_policy]`
+
+`default_ip_version=46`
+
+`default_ip_pool=192.168.0.0/16,2001:db8:2::/64`
+
+When using IPv6 also add the RA and address assignment modes:
+
+`[resource_mapping]`
+
+`default_ipv6_ra_mode = slaac`
+
+`default_ipv6_address_mode = slaac`
+
 
 
