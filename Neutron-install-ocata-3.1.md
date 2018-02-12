@@ -57,5 +57,10 @@ The ML2 configuration /etc/neutron/plugins/ml2/ml2_conf.ini file also requires t
 
 `extension_drivers = apic_aim`
 
+### Step 5. Enable GBP heat plugin
+Enable the heat plugin for GBP. This is done by making sure the plugin_dirs in the DEFAULT section of /etc/heat/heat.conf file includes the GBP path:
+
+`plugin_dirs = /usr/lib/python2.7/site-packages/gbpautomation/heat`
+
 
 
