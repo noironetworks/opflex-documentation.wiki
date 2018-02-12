@@ -83,4 +83,11 @@ Note: The DHCP agent setting are only needed when using non optimized DHCP and m
 
 `systemctl restart neutron-dhcp-agent`
 
+### Step 7. policy.json
+Copy the policy.json file from /etc/group-based-policy/policy.d/policy.json to /etc/neutron.
+
+`cp /etc/group-based-policy/policy.d/policy.json /etc/neutron/policy.json`
+
+Note This overwrites the policy.json file in the /etc/neutron directory. If you have made any changes to this file you will need to merge the changes into the new policy.json file.
+
 
