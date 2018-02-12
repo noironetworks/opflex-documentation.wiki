@@ -53,6 +53,8 @@ To use a Linux-level sub-interface for the infra VLAN, create an interface confi
 
 `MTU=1600`
 
+####Note:Make sure the parent interface has suitable MTU to allow MTU of 1600
+
 ### DHCP options configuration
 
 Create the /etc/dhcp/dhclient-eth0.4093.conf file with the following content and insert the MAC address of the Ethernet interface for each server on the first line of the file:
@@ -98,3 +100,6 @@ To make sure the opfex interface gets an IP address bounce the interface
 `ifdown eth1`
 
 `ifup eth1`
+
+Node:
+
