@@ -2,7 +2,7 @@
 
 ***
 
-[Installation Instructions](https://github.com/noironetworks/opflex-documentation/wiki/Installtion-instructions)
+[Installation Instructions](https://github.com/noironetworks/opflex-documentation/wiki/Installation-instructions)
 
 [Special use cases](https://github.com/noironetworks/opflex-documentation/wiki/Special-use-cases)
 
