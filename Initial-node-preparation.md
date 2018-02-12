@@ -101,5 +101,7 @@ To make sure the opfex interface gets an IP address bounce the interface
 
 `ifup eth1`
 
-Node:
+Note: Depending on deployment requirements, it may not be needed to extend the datapath to the network/neutron server (controller or network node). For example using optimized (distributed) DHCP and metadata eliminates the requirement to extend datapath to the controller/network server. There may be other services needed, for example DNS, or Haproxy namespace LBaaS driver, that require datapath to be extended to the controller/neutron server, for this you will need to make sure neutron/network node has connectivity to the fabric (an interface connected to ACI leaf switches) and neutron-opflex-agent and agent-ovs are configured as listed below . In case this is not required the setup of OpFlex interface and agents (neutron-opflex-agent and agent-ovs) can be skipped on neutron/network servers. If you are planning to use optimized DHCP and metadata services, make sure to follow Enabling the Optimized Neutron Services, on page 31 before deploying OpenStack consider theses requirements: A network node will not be needed when deploying with ACI and OpFlex, since most of the neutron extension will be implemented in ACI and/or will be distributed on the compute nodes.
+
+
 
