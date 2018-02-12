@@ -90,4 +90,38 @@ Copy the policy.json file from /etc/group-based-policy/policy.d/policy.json to /
 
 Note This overwrites the policy.json file in the /etc/neutron directory. If you have made any changes to this file you will need to merge the changes into the new policy.json file.
 
+### Step 7. Create ml2_conf_cisco_apic.conf 
+Create the /etc/neutron/conf.d/neutron-server/ml2_conf_cisco_apic.conf (Should I symlink it?)
+
+`[apic_aim_auth]`
+
+`auth_plugin=v3password`
+
+`auth_url=http://<CONTROLLER-IP or VIP>:35357/v3/`
+
+`username=admin?`
+
+`password=<ADMIN_PASSWORD>`
+
+`user_domain_name=default`
+
+`project_domain_name=default`
+
+`project_name=admin`
+
+`[ml2_apic_aim]`
+
+`enable_optimized_metadata = True`
+
+`[group_policy]`
+
+`policy_drivers=aim_mapping`
+
+`extension_drivers = aim_extension,proxy_group`
+
+`[group_policy_implicit_policy]`
+
+`default_ip_pool=192.168.0.0/16`
+
+
 
