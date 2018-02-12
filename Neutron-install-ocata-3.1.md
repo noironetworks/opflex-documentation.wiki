@@ -90,7 +90,7 @@ Copy the policy.json file from /etc/group-based-policy/policy.d/policy.json to /
 
 Note This overwrites the policy.json file in the /etc/neutron directory. If you have made any changes to this file you will need to merge the changes into the new policy.json file.
 
-### Step 7. Create ml2_conf_cisco_apic.conf 
+### Step 8. Create ml2_conf_cisco_apic.conf 
 Create the /etc/neutron/conf.d/neutron-server/ml2_conf_cisco_apic.conf (Should I symlink it?)
 
 `[apic_aim_auth]`
@@ -138,6 +138,16 @@ When using IPv6 also add the RA and address assignment modes:
 `default_ipv6_ra_mode = slaac`
 
 `default_ipv6_address_mode = slaac`
+
+### Step 8. Configure AIM
+a) Enable the aim services:
+
+`systemctl enable aim-aid`
+
+`systemctl enable aim-event-service-polling`
+
+`systemctl enable aim-event-service-rpc`
+
 
 
 
