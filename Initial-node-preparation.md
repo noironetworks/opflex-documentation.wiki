@@ -1,5 +1,26 @@
 
-### 1. Opflex interface configuration
+### 1. Create repo file
+The OpenStack nodes need to have a pointer added in their yum configuration to allow them to pull the OpFlex software from the Repo Server. Create the /etc/yum.repos.d/opflex.repo file with the following content, substituting the IP address of your Repo Server in the lines with the baseurl statement:
+
+
+`[opflex]`
+
+`name=opflex repo`
+
+`baseurl=http://<ip address>/opflex`
+
+`failovermethod=priority`
+
+`enabled=1`
+
+`gpgcheck=0`
+
+With this configuration in place, check to see if the repo is working properly and verify there are no errors:
+
+`yum makecache`
+
+
+### 2. Opflex interface configuration
 
 The OpenStack Neutron and Compute servers require an ACI-connected network interface configured for 802.1Q VLAN tagged traffic matching the Infrastructure (infra) VLAN of the ACI fabric. This interface can be configured as a Linux sub-interface in the operating system, or the tagging function can be offloaded to a virtual NIC (vNIC), if using Cisco UCS servers with Cisco VIC cards. If using a Cisco VIC card, disable the local LLDP functions on the VIC. For detailed information on configuring Cisco C-Series servers for VPC connections to ACI using Cisco VIC cards with VLAN tagging, see Manually Configure the Host vPC, on page 49.
 
