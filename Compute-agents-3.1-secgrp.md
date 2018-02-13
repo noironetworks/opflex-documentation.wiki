@@ -144,9 +144,9 @@ The OpFlex configuration requires a second set of override values specific to th
 
 }
 
-The interface for OpenStack tenant networking from the compute nodes is a physical interface supporting VLAN trunking. In some cases this will be the parent interface of the infra VLAN subinterface. In the case of a VPC and Cisco VIC based configuration is described in the Manually Configure the Host vPC section. This would be the separate main-bond interface where LACP traffic is transmitted. This interface name must match the encap-iface setting in the opflex-agent-ovs.conf file. Add the tenant VLAN trunk interface to the OVS bridge br-int, using the following command syntax:
+The interface for OpenStack tenant networking from the compute nodes is a physical interface supporting VLAN trunking. In some cases this will be the parent interface of the infra VLAN subinterface. In the case of a VPC and Cisco VIC based configuration is described in the Manually Configure the Host vPC section. This would be the separate main-bond interface where LACP traffic is transmitted. This interface name must match the encap-iface setting in the opflex-agent-ovs.conf file. Add the tenant VLAN trunk interface to the OVS bridge br-fabric, using the following command syntax:
 
-`ovs-vsctl add-port br-int <tenant-VLAN-trunk>`
+`ovs-vsctl add-port br-fabric <tenant-VLAN-trunk>`
 
 ## TODO: Add ovs port configuration, even though they are created automatically
 
