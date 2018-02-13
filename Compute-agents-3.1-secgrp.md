@@ -18,3 +18,5 @@ Ensure that the /etc/neutron/plugins/ml2/openvswitch_agent.ini file contains the
 
 `integration_bridge =  br-int`
 
+Also ensure the configuration lines for tunnel_bridge, vxlan_udp_port and tunnel_types are deleted or commented out.
+
