@@ -148,4 +148,21 @@ The interface for OpenStack tenant networking from the compute nodes is a physic
 
 `ovs-vsctl add-port br-int <tenant-VLAN-trunk>`
 
+## TODO: Add ovs port configuration, even though they are created automatically
+
+
+### Step 5 metadata-agent.ini
+Please make sure the metadata agent configuration files are correct on the compute nodes. If not you should be able to replace them with the one on the controllers.
+
+### Step 6 start and enable agents
+With the OpFlex configuration in place, start and enable the neutron-opflex-agent and agent-ovs services, enter the following commands:
+
+`service agent-ovs restart`
+
+`service neutron-opflex-agent restart`
+
+`systemctl enable agent-ovs`
+
+
+`systemctl enable neutron-opflex-agent`
 
