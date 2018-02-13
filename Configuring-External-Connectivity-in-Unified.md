@@ -40,7 +40,7 @@ aimctl manager external-network-get common Datacenter-Out DcExtPol
 </d0>
 Now the DN from above two examples can be used to create the external network.
 
-Note down the DN obtained using one of the above procedures. It will be used in Òneutron net-createÓ command.
+Note down the DN obtained using one of the above procedures. It will be used in "neutron net-create" command.
 Create the external network:
 
 For using NAT:
