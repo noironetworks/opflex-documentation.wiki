@@ -105,5 +105,12 @@ The OpFlex configuration requires a second set of override values specific to th
 
 }
 
+The IP address for remote-ip in the 20-vxlan-aci-renderer.conf file is a default fabric interfaces for OpFlex communication, if the ACI fabric was installed with default IP address pool for tunnel endpoints; 10.0.0.0/16. If this IP address pool was altered during the fabric install, change the addressing used here to match the fabric. SSH to a leaf switch and use the show vlan extended and show ip interface commands to identify the addresses in use on your fabric. The remote-ip address matches the anycast ip address assigned to interface Loopback 1023 on the leaf switches. TODO: Add how to get this without having to log into switch.
+
+In order to utilize VXLAN encapsulation between the OpenStack servers and the ACI Leaf switches, a VXLAN interface needs to be defined in OVS. This interface name should match the encap-iface setting in the opflex-agent-ovs.conf file, it can be created using the following command:
+
+`ovs-vsctl add-port br-fabric br-fab_vxlan0 -- set Interface br-fab_vxlan0 type=vxlan options:remote_ip=flow options:key=flow options:dst_port=8472`
+
+
 ### Step 4b. agent-ovs configuration - using VLAN encapsulation
 
