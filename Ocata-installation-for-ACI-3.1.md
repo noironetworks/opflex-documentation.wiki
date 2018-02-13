@@ -1,5 +1,7 @@
 This page contains instructions for installing opflex plugin on Ocata with ACI Release 3.1
 
+Please follow these steps to install and configure opflex plugin on an existing openstack installation
+
 ### Installation Steps
 1. [Staging packages](https://github.com/noironetworks/opflex-documentation/wiki/Staging-Packages)
 2. [Initial node preparation](https://github.com/noironetworks/opflex-documentation/wiki/Initial-node-preparation)
