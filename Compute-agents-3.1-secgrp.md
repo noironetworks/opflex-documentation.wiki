@@ -28,3 +28,20 @@ Disable the openvswitch agent on the node using the following commands.
 
 `systemctl disable neutron-openvswitch-agent`
 
+### Step 4. agent-ovs configuration
+
+The agent-ovs service reads its configuration from the /etc/opflex-agent-ovs/opflex-agent-ovs.conf file, and the conf.d subdirectory allows granular override of specific settings in that file using smaller JSON-formatted files. Create a new /etc/opflex-agent-ovs/conf.d/10-opflex-connection.conf file with the example contents below:
+
+Example:
+`{`
+    `"opflex": {`
+        `"domain": "comp/prov-OpenStack/ctrlr-[<apic_system_id>]-<apic_system_id>/sw-InsiemeLSOid",`
+        `"name": "<hostname of this system>",`
+        `"peers": [`
+            `{"hostname": "10.0.0.30", "port": "8009"}`
+        `],`
+        `"ssl": {`
+            `"mode": "encrypted"`
+        `}`
+    `}`
+`}`
