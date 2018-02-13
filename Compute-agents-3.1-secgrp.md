@@ -20,3 +20,11 @@ Ensure that the /etc/neutron/plugins/ml2/openvswitch_agent.ini file contains the
 
 Also ensure the configuration lines for tunnel_bridge, vxlan_udp_port and tunnel_types are deleted or commented out.
 
+### Step 3. Disable neutron agents
+
+Disable the openvswitch agent on the node using the following commands.
+
+`systemctl stop neutron-openvswitch-agent`
+
+`systemctl disable neutron-openvswitch-agent`
+
