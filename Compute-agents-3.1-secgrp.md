@@ -37,28 +37,28 @@ The agent-ovs service reads its configuration from the /etc/opflex-agent-ovs/opf
 
 Example:
 
-{
+`{`
 
-    "opflex": {
+    `"opflex": {`
 
-        "domain": "comp/prov-OpenStack/ctrlr-[<apic_system_id>]-<apic_system_id>/sw-InsiemeLSOid",
+        `"domain": "comp/prov-OpenStack/ctrlr-[<apic_system_id>]-<apic_system_id>/sw-InsiemeLSOid",`
 
-        "name": "<hostname of this system>",
+        `"name": "<hostname of this system>",`
 
-        "peers": [
+        `"peers": [`
 
-            {"hostname": "10.0.0.30", "port": "8009"}
+            `{"hostname": "10.0.0.30", "port": "8009"}`
 
-        ],
+        `],`
 
-        "ssl": {
+        `"ssl": {`
 
-            "mode": "encrypted"
+            `"mode": "encrypted"`
 
-        }
+        `}`
 
-    }
+    `}`
 
-}
+`}`
 
 
