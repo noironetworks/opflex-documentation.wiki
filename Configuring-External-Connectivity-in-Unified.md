@@ -12,6 +12,8 @@ Procedure 2:
 
 Use the aimctl manager command on the Openstack-Controller to get the DN as shown below:
 
+<d0>
+<PRE>
 aimctl manager external-network-find
 +---------------+----------------+------------+
 | tenant_name | l3out_name     | name         |
@@ -34,6 +36,8 @@ aimctl manager external-network-get common Datacenter-Out DcExtPol
 | monitored               | True                                            |
 | dn                      | uni/tn-common/out-Datacenter-Out/instP-DcExtPol |
 +---------------------------------------------------------------------------+
+</PRE>
+</d0>
 Now the DN from above two examples can be used to create the external network.
 
 Note down the DN obtained using one of the above procedures. It will be used in Òneutron net-createÓ command.
