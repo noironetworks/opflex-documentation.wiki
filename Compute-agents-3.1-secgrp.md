@@ -36,29 +36,34 @@ Example:
 The agent-ovs service reads its configuration from the /etc/opflex-agent-ovs/opflex-agent-ovs.conf file, and the conf.d subdirectory allows granular override of specific settings in that file using smaller JSON-formatted files. Create a new /etc/opflex-agent-ovs/conf.d/10-opflex-connection.conf file with the example contents below:
 
 Example:
+The agent-ovs service reads its configuration from the /etc/opflex-agent-ovs/opflex-agent-ovs.conf file, and the conf.d subdirectory allows granular override of specific settings in that file using smaller JSON-formatted files. Create a new /etc/opflex-agent-ovs/conf.d/10-opflex-connection.conf file with the example contents below:
 
-`{`
+Example:
+{
 
-    `"opflex": {`
+    "opflex": {
 
-        `"domain": "comp/prov-OpenStack/ctrlr-[<APIC_SYSTEM_ID>]-<APIC_SYSTEM_ID>/sw-InsiemeLSOid",`
+        "domain": "comp/prov-OpenStack/ctrlr-[<APIC_SYSTEM_ID>]-<APIC_SYSTEM_ID>/sw-InsiemeLSOid",
 
-        `"name": "<hostname of this system>",`
+        "name": "<hostname of this system>",
 
-        `"peers": [`
+        "peers": [
 
-            `{"hostname": "10.0.0.30", "port": "8009"}`
+            {"hostname": "10.0.0.30", "port": "8009"}
 
-        `],`
+        ],
 
-        `"ssl": {`
+        "ssl": {
 
-            `"mode": "encrypted"`
+            "mode": "encrypted"
 
-        `}`
+        }
 
-    `}`
+    }
 
-`}`
+}
+
+
+
 
 
