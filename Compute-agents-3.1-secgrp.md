@@ -63,5 +63,47 @@ where:
 * \<hostname of this system\> is the server hostname of current node.<br>
 * The IP address next to hostname in this example is a fabric interface for OpFlex communication, if the ACI fabric was installed with default IP address pool for tunnel endpoints; 10.0.0.0/16. If this IP address pool was altered during the fabric install, change the addressing used here to match the fabric. SSH to a leaf switch and use the show ip interface command to identify the addresses in use on your fabric. The hostname address for the OpFlex peer is the anycast IP address assigned to the SVI of the infra VLAN on the leaf switches.
 
+If using VXLAN encapsulation please follow section 4a, if you plan to use VLAN encapsulation then follow section 4b
 
+### Step 4a. agent-ovs configuration - using VXLAN encapsulation
+
+The OpFlex configuration requires a second set of override values specific to the VXLAN configuration between the host and the Leaf switch. Create a new /etc/opflex-agent-ovs/conf.d/20-vxlan-aci-renderer.conf file using the example contents shown below:
+
+{
+
+     "renderers": {
+
+         "stitched-mode": {
+
+             "int-bridge-name": "br-fabric",
+
+             "access-bridge-name": "br-int"
+
+             "encap": {
+
+                 "vxlan" : {
+
+                     "encap-iface": "br-fab_vxlan0",
+
+                     "uplink-iface": "eth1.4093",
+
+                     "uplink-vlan": 4093,
+
+                     "remote-ip": "10.0.0.32",
+
+                     "remote-port": 8472
+
+                 }
+
+             },
+
+             "flowid-cache-dir": "/var/lib/opflex-agent-ovs/ids"
+
+        }
+
+    }
+
+}
+
+### Step 4b. agent-ovs configuration - using VLAN encapsulation
 
