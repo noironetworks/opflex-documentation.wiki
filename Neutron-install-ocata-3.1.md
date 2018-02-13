@@ -148,6 +148,63 @@ a) Enable the aim services:
 
 `systemctl enable aim-event-service-rpc`
 
+b) Create or edit the/etc/aim/aim.conf file with content:
 
+`[DEFAULT]`
 
+`debug=False`
+
+`rpc_backend=rabbit`
+
+`control_exchange=neutron`
+
+`default_log_levels=neutron.context=ERROR`
+
+`[oslo_messaging_rabbit]`
+
+`rabbit_host=<rabbit-mq-host>`
+
+`rabbit_port=<rabbit-m1-port>`
+
+`rabbit_hosts=<rabbit-mq-host>:<rabbit-m1-port>`
+
+`rabbit_use_ssl=False`
+
+`rabbit_userid=<username>`
+
+`rabbit_password=<password>`
+
+`rabbit_ha_queues=False`
+
+The above values can be obtained from the neutron.conf file. 
+
+Now add the database connect string, you can also copy the database string from neutron.conf
+
+`[database]`
+
+`connection=mysql+pymysql://neutron:<PASSWORD>@<CONTROLLER-IP>/neutron`
+
+Add the [aim] and [apic] sections as shown in below example:
+
+`[aim]`
+
+`agent_down_time = 75`
+
+`poll_config = False`
+
+`aim_system_id = openstack_aid`
+
+`max_operation_retry=5`
+
+`[apic]`
+
+`apic_hosts = <APIC-IP>`
+
+`apic_username = admin`
+
+`apic_password = <PASSWORD>`
+
+`apic_use_ssl = True`
+
+where apic_hosts needs a comma separated list of all APICs in the cluster.
 
