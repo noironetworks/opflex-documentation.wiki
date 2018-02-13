@@ -66,6 +66,10 @@ Example:
 }
 
 
+where:
+<APIC_SYSTEM_ID> is the unique name for identifying the OpenStack cluster, discussed earlier.
+<hostname of this system> is the Linux server hostname local to each of the OpenStack hosts.
+
 
 
 
