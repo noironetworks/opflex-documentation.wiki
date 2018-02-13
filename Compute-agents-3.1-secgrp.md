@@ -68,8 +68,7 @@ Example:
 
 where:
 
-<APIC_SYSTEM_ID> is the unique name for identifying the OpenStack cluster, discussed earlier.
-
+<APIC_SYSTEM_ID> is the unique name for identifying the OpenStack cluster, discussed earlier.\n
 \<hostname of this system\> is the server hostname of current node.
 
 
