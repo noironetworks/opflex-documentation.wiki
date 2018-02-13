@@ -114,3 +114,38 @@ In order to utilize VXLAN encapsulation between the OpenStack servers and the AC
 
 ### Step 4b. agent-ovs configuration - using VLAN encapsulation
 
+The OpFlex configuration requires a second set of override values specific to the VLAN configuration between the host and the Leaf switch. Create a new /etc/opflex-agent-ovs/conf.d/20-vlan-aci-renderer.conf file using the example contents shown below:
+
+{
+
+     "renderers": {
+
+         "stitched-mode": {
+
+             "int-bridge-name": "br-fabric",
+
+             "access-bridge-name": "br-int"
+
+             "encap": {
+
+                 "vlan" : {
+
+                     "encap-iface": "<tenant-VLAN-trunk>"
+
+                 }
+
+             },
+
+             "flowid-cache-dir": "/var/lib/opflex-agent-ovs/ids"
+
+        }
+
+    }
+
+}
+
+The interface for OpenStack tenant networking from the compute nodes is a physical interface supporting VLAN trunking. In some cases this will be the parent interface of the infra VLAN subinterface. In the case of a VPC and Cisco VIC based configuration is described in the Manually Configure the Host vPC section. This would be the separate main-bond interface where LACP traffic is transmitted. This interface name must match the encap-iface setting in the opflex-agent-ovs.conf file. Add the tenant VLAN trunk interface to the OVS bridge br-int, using the following command syntax:
+
+`ovs-vsctl add-port br-int <tenant-VLAN-trunk>`
+
+
