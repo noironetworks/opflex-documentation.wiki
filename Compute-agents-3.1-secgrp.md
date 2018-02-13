@@ -69,8 +69,8 @@ Example:
 where:
 
 <APIC_SYSTEM_ID> is the unique name for identifying the OpenStack cluster, discussed earlier.<br>
-\<hostname of this system\> is the server hostname of current node.
-
+\<hostname of this system\> is the server hostname of current node.<br>
+The IP address next to hostname in this example is a fabric interface for OpFlex communication, if the ACI fabric was installed with default IP address pool for tunnel endpoints; 10.0.0.0/16. If this IP address pool was altered during the fabric install, change the addressing used here to match the fabric. SSH to a leaf switch and use the show ip interface command to identify the addresses in use on your fabric. The hostname address for the OpFlex peer is the anycast IP address assigned to the SVI of the infra VLAN on the leaf switches.
 
 
 
