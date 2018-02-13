@@ -47,7 +47,7 @@ Example:
 
 Also add apic_system_id to the neutron.con [DEFAULT] section
 
-`apic_system_id = openstack_aid`
+`apic_system_id = <APIC_SYSTEM_ID>`
 
 ### Step 4. ml2_conf.ini changes
 The ML2 configuration /etc/neutron/plugins/ml2/ml2_conf.ini file also requires the following changes to enable the correct mechanism, extension and type  driver for APIC, and  OpFlex as a new network type:
@@ -196,7 +196,7 @@ Add the [aim] and [apic] sections as shown in below example:
 
 `poll_config = False`
 
-`aim_system_id = openstack_aid`
+`aim_system_id = <APIC_SYSTEM_ID>`
 
 `max_operation_retry=5`
 
