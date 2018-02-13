@@ -54,20 +54,26 @@ SNAT subnet:
 neutron subnet-create Datacenter-Out 10.104.21.0/24 --name snat-subnet --disable-dhcp --gateway 10.104.21.1 --apic:snat_host_pool True
 
 Floating IP subnet:
+
 neutron subnet-create Datacenter-Out 10.104.22.0/24 --name float-subnet --disable-dhcp --gateway 10.104.22.1
 
 
 If using no NAT:
+
 neutron net-create Datacenter-Out --router:external True --shared --apic:distinguished_names type=dict ExternalNetwork=uni/tn-common/out-Datacenter-Out/instP-DcExtPol --apic:nat_type ""
 
 For GBP external connectivity, first create the external segment using the SNAT subnet:
 
 
 Example:
+
 gbp external-segment-create Datacenter-Out --subnet-id <SNAT Subnet>
+
 Now this segment can be used as usual to create the network service policy.
 
 
 Example:
+
 gbp nat-pool-create nat-pool-0 --ip-pool 10.104.31.0/24 --external-segment Datacenter-Out
+
 gbp network-service-policy-create --network-service-params type=ip_pool,name=nat-pool-0,value=nat_pool net-svc-nat-0
