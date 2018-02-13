@@ -41,7 +41,7 @@ Example:
 
     `"opflex": {`
 
-        `"domain": "comp/prov-OpenStack/ctrlr-[<apic_system_id>]-<apic_system_id>/sw-InsiemeLSOid",`
+        `"domain": "comp/prov-OpenStack/ctrlr-[<APIC_SYSTEM_ID>]-<APIC_SYSTEM_ID>/sw-InsiemeLSOid",`
 
         `"name": "<hostname of this system>",`
 
