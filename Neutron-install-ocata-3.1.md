@@ -144,15 +144,8 @@ When using IPv6 also add the RA and address assignment modes:
 `default_ipv6_address_mode = slaac`
 
 ### Step 8. Configure AIM
-a) Enable the aim services:
 
-`systemctl enable aim-aid`
-
-`systemctl enable aim-event-service-polling`
-
-`systemctl enable aim-event-service-rpc`
-
-b) Create or edit the/etc/aim/aim.conf file with content:
+a) Create or edit the/etc/aim/aim.conf file with content:
 
 `[DEFAULT]`
 
@@ -212,3 +205,46 @@ Add the [aim] and [apic] sections as shown in below example:
 
 where apic_hosts needs a comma separated list of all APICs in the cluster.
 
+b) Edit the /etc/aim/aimctl.conf
+
+`[DEFAULT]`
+`apic_system_id = <APIC_SYSTEM_ID>`
+`[apic_vmdom:<APIC_SYSTEM_ID>]`
+
+`[apic_switch:101]`
+`compute01 = 1/10`
+`compute02 = 1/11`
+
+`[apic_switch:102]`
+`compute02 = 1/10`
+`compute04 = 1/11`
+
+c) Initialize the ÒaimÓ database using below commands:
+
+`aimctl db-migration upgrade head`
+
+`aimctl config update`
+
+`aimctl infra create`
+
+`aimctl manager load-domains --enforce`
+
+d) Start and enable the aim services
+
+`systemctl start aim-aid`
+
+`systemctl start aim-event-service-polling`
+
+`systemctl start aim-event-service-rpc`
+
+`systemctl enable aim-aid`
+
+`systemctl enable aim-event-service-polling`
+
+`systemctl enable aim-event-service-rpc`
+
+Restart the neutron service
+
+`systemctl start neutron-server`
+
+Configuration of the controller is now complete.
