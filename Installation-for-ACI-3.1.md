@@ -5,7 +5,7 @@ Please follow these steps to install and configure opflex plugin on an existing 
 ### Installation Steps
 1. [Staging packages](https://github.com/noironetworks/opflex-documentation/wiki/Staging-Packages)
 2. [Initial node preparation](https://github.com/noironetworks/opflex-documentation/wiki/Initial-node-preparation)
-3. [Neutron/Controller node preparation](https://github.com/noironetworks/opflex-documentation/wiki/Neutron-ocata-3.1)
+3. [Neutron/Controller node preparation](https://github.com/noironetworks/opflex-documentation/wiki/Neutron-install-3.1)
 4. [Installing opflex agents](https://github.com/noironetworks/opflex-documentation/wiki/Compute-agents-3.1-secgrp)
 5. [Configuring external connectivity](https://github.com/noironetworks/opflex-documentation/wiki/Configuring-External-Connectivity-in-Unified)
 
