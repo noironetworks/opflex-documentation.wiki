@@ -1,4 +1,4 @@
-This page contains instructions for installing opflex plugin on Ocata with ACI Release 3.1
+This page contains instructions for installing opflex plugin with ACI Release 3.1
 
 Please follow these steps to install and configure opflex plugin on an existing openstack installation
 
