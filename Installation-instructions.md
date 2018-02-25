@@ -4,7 +4,7 @@ This page lists various installation methods and instructions.
 ***
 
 ## Note
-Please keep in mind that these instructions are provided for internal learning purpose and manual integration is not supported for productio use except in special cases explicitly approved by the BU
+Please keep in mind that these instructions are provided for internal learning purpose and manual integration is not supported for production use, except in special cases explicitly approved by the BU.
 
 ## APIC_SYSTEM_ID
 
