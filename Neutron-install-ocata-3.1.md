@@ -61,11 +61,19 @@ The ML2 configuration /etc/neutron/plugins/ml2/ml2_conf.ini file also requires t
 
 `extension_drivers = apic_aim`
 
-If using VLAN Encapsulation, also make sure ml2_conf.ini has the range of the VLANS in the [ml2_type_vlan] section using the following line:
+If using VXLAN Encapsulation, edit the /etc/neutron/plugins/ml2/ml2_conf.ini file and comment out the following line 
+
+Example: 
+
+`# network_vlan_ranges = `
+
+If using VLAN Encapsulation, edit the /etc/neutron/plugins/ml2/ml2_conf.ini file and add the range of the VLANS to the [ml2_type_vlan] section using the following line: 
+
+`network_vlan_ranges = physnet1:<start_vlan_range>:<end_vlan _range>`
+
+Example: 
 
 `network_vlan_ranges = physnet1:1000:2000`
-
-Please make sure the above line is not present or commented out if using VXLAN encapsulation
 
 
 ### Step 5. Enable GBP heat plugin
@@ -208,15 +216,23 @@ where apic_hosts needs a comma separated list of all APICs in the cluster.
 b) Edit the /etc/aim/aimctl.conf
 
 `[DEFAULT]`
+
 `apic_system_id = <APIC_SYSTEM_ID>`
+
 `[apic_vmdom:<APIC_SYSTEM_ID>]`
 
+#This section is optional and used in case static link provisioning is used
+
 `[apic_switch:101]`
+
 `compute01 = 1/10`
+
 `compute02 = 1/11`
 
 `[apic_switch:102]`
+
 `compute02 = 1/10`
+
 `compute04 = 1/11`
 
 c) Initialize the ÒaimÓ database using below commands:
@@ -245,6 +261,6 @@ d) Start and enable the aim services
 
 Restart the neutron service
 
-`systemctl start neutron-server`
+`systemctl restart neutron-server`
 
 Configuration of the controller is now complete.

@@ -25,22 +25,24 @@ With this configuration in place, check to see if the repo is working properly a
 
 ### Interface DHCP Configuration
 
-The OpenStack Neutron and Compute servers require an ACI-connected network interface configured for 802.1Q VLAN tagged traffic matching the Infrastructure (infra) VLAN of the ACI fabric. This interface can be configured as a Linux sub-interface in the operating system, or the tagging function can be offloaded to a virtual NIC (vNIC), if using Cisco UCS servers with Cisco VIC cards. If using a Cisco VIC card, disable the local LLDP functions on the VIC. For detailed information on configuring Cisco C-Series servers for VPC connections to ACI using Cisco VIC cards with VLAN tagging, see Manually Configure the Host vPC, on page 49.
+It is required to configure the network interfaces assigned to data network for the 802.1Q VLAN tagged traffic matching the Infrastructure (infra) VLAN of the ACI fabric. This interface can be configured as a Linux sub-interface in the operating system, or the tagging function can be offloaded to a virtual NIC (vNIC), if using Cisco UCS servers with Cisco VIC cards. 
 
 Note
-To use a Linux-level sub-interface for the infra VLAN, create an interface configuration file using the name of the parent physical or bond interface followed by a period and the number of the ACI infra VLAN. The default infra VLAN on an ACI fabric is 4093. For example, if the parent interface was named eth1, the configuration file for the sub-interface would be /etc/sysconfig/network-scripts/ifcfg-eth1.4093. Example contents for this configuration file are below:
+If using a Cisco VIC card, and LLDP discovery, disable the local LLDP functions on the VIC. For detailed information on configuring Cisco C-Series servers for VPC connections to ACI using Cisco VIC cards with VLAN tagging.
+
+To use a Linux-level sub-interface for the infra VLAN, create an interface configuration file using the name of the parent physical or bond interface followed by a period and the number of the ACI infra VLAN. For example, if the parent interface was named eth1, the configuration file for the sub-interface would be /etc/sysconfig/network-scripts/ifcfg-eth1.<infra_VLAN_id>. Example contents for this configuration file are below:
 
 `PERSISTENT_DHCLIENT=1`
 
-`DHCPRELEASE=1`
+`DHCPRELEASE=1 `
 
-`DEVICE=eth1.4093`
+`DEVICE=eth1.<infra_VLAN_id> `
 
-`ONBOOT=yes`
+`ONBOOT=yes `
 
-`PEERDNS=yes`
+`PEERDNS=yes `
 
-`NM_CONTROLLED=no`
+`NM_CONTROLLED=no `
 
 `MACADDR= <MAC address of parent interface> (Optional)`
 
@@ -54,19 +56,24 @@ To use a Linux-level sub-interface for the infra VLAN, create an interface confi
 
 `MTU=1600`
 
-#### Note: Make sure the parent interface has suitable MTU to allow MTU of 1600
+Note that it is also required that the parent interface (in this example eth1) is configured with the MTU=1600 value.
+Ensure that a MAC address for the sub-interface is same as that of the parent interface. If for some reason the MAC address of the sub-interface is different from parent interface, it must be forced to be the same using the optional MACADDR= line in the above configuration file.  
+In order to apply the changes, bounce the interface: 
+Example: 
+
+`ifdown eth1`
+
+`ifup eth1`
+
 
 ### DHCP options configuration
 
-Create the /etc/dhcp/dhclient-eth0.4093.conf file with the following content and insert the MAC address of the Ethernet interface for each server on the first line of the file:
+The network interface on the infra VLAN will request a DHCP address from APIC Infrastructure network for OpFlex communication. The server needs to have a dhclient configuration for this interface to receive all of the correct DHCP options with the lease. 
+Create the /etc/dhcp/dhclient-<NIC_name>.<infra_VLAN_id>.conf (i.e. /etc/dhcp/dhclient-eth1.4093.conf) file with the following content: 
 
-Example:
+`send dhcp-client-identifier 01:<mac-address of infra VLAN interface in the format xx:xx:xx:xx:xx:xx>;`
 
-`send dhcp-client-identifier 01:<mac-address of infra VLAN interface>;`
-
-`request subnet-mask, domain-name, domain-name-servers, host-name;`
-
-`send host-name <server-host-name>;`
+`request subnet-mask, domain-name, domain-name-servers, host-name; send host-name <server-host-name>;`
 
 `option rfc3442-classless-static-routes code 121 = array of unsigned integer 8;`
 
@@ -84,9 +91,34 @@ Example:
 
 `also request ntp-servers;`
 
+Example:
+
+`send dhcp-client-identifier 01:00:00:ca:fe:00:01;`
+
+`request subnet-mask, domain-name, domain-name-servers, host-name;`
+
+`send host-name compute01.cisco.com;`
+
+`option rfc3442-classless-static-routes code 121 = array of unsigned integer 8;`
+
+`option ms-classless-static-routes code 249 = array of unsigned integer 8;`
+
+`option wpad code 252 = string;`
+
+`also request rfc3442-classless-static-routes;`
+
+`also request ms-classless-static-routes;`
+
+`also request static-routes;`
+
+`also request wpad;`
+
+`also request ntp-servers;`
+
+
 ### Create route file
 
-A multicast route needs to be applied specifically to the opflex infrastructure VLAN interface. This is done by creating /etc/sysconfig/network-scripts/route-eth0.4093 file with the following content:
+Broadcast, Unknown Unicast and Multicast (BUM) traffic sent by the instances created on the hosts will be sent through Multicast. Therefore it is required to add a multicast route to route the traffic on the infrastructure VLAN interface. This is done by creating /etc/sysconfig/network-scripts/route-<NIC_name>.<infra_VLAN_id> (i.e. /etc/sysconfig/network-scripts/route-eth1.4093) file with the following content: 
 
 `ADDRESS0=224.0.0.0`
 
@@ -96,11 +128,6 @@ A multicast route needs to be applied specifically to the opflex infrastructure 
 
 `METRIC0=1000`
 
-To make sure the opfex interface gets an IP address bounce the interface
-
-`ifdown eth1`
-
-`ifup eth1`
 
 ### 3. Optional LLDPD install
 

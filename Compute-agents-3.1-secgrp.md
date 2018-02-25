@@ -77,7 +77,7 @@ The OpFlex configuration requires a second set of override values specific to th
 
              "int-bridge-name": "br-fabric",
 
-             "access-bridge-name": "br-int"
+             "access-bridge-name": "br-int",
 
              "encap": {
 
@@ -85,9 +85,9 @@ The OpFlex configuration requires a second set of override values specific to th
 
                      "encap-iface": "br-fab_vxlan0",
 
-                     "uplink-iface": "eth1.4093",
+                     "uplink-iface": "eth1.<infra_VLAN>",
 
-                     "uplink-vlan": 4093,
+                     "uplink-vlan": <infra_VLAN>,
 
                      "remote-ip": "10.0.0.32",
 
@@ -104,6 +104,8 @@ The OpFlex configuration requires a second set of override values specific to th
     }
 
 }
+
+Note: Replace the <infra_VLAN> with ACI Infra VLAN. eth1 in the example is the uplink interface used by the host for tenant network traffic.
 
 The IP address for remote-ip in the 20-vxlan-aci-renderer.conf file is a default fabric interfaces for OpFlex communication, if the ACI fabric was installed with default IP address pool for tunnel endpoints; 10.0.0.0/16. If this IP address pool was altered during the fabric install, change the addressing used here to match the fabric. SSH to a leaf switch and use the show vlan extended and show ip interface commands to identify the addresses in use on your fabric. The remote-ip address matches the anycast ip address assigned to interface Loopback 1023 on the leaf switches. TODO: Add how to get this without having to log into switch.
 
@@ -146,15 +148,20 @@ The OpFlex configuration requires a second set of override values specific to th
 
 The interface for OpenStack tenant networking from the compute nodes is a physical interface supporting VLAN trunking. In some cases this will be the parent interface of the infra VLAN subinterface. In the case of a VPC and Cisco VIC based configuration is described in the Manually Configure the Host vPC section. This would be the separate main-bond interface where LACP traffic is transmitted. This interface name must match the encap-iface setting in the opflex-agent-ovs.conf file. Add the tenant VLAN trunk interface to the OVS bridge br-fabric, using the following command syntax:
 
+`ovs-vsctl add-br br-fabric`
+
 `ovs-vsctl add-port br-fabric <tenant-VLAN-trunk>`
 
-## TODO: Add ovs port configuration, even though they are created automatically
+## Step 6. Add OVS bridge br-fabric
+Add the OVS bridge for br-fabric with the following command:
+
+`ovs-vsctl add-br br-fabric`
 
 
-### Step 5. metadata-agent.ini
+### Step 6. metadata-agent.ini
 Please make sure the metadata agent configuration files are correct on the compute nodes. If not you should be able to replace them with the one on the controllers.
 
-### Step 6. start and enable agents
+### Step 7. start and enable agents
 With the OpFlex configuration in place, start and enable the neutron-opflex-agent and agent-ovs services, enter the following commands:
 
 `service agent-ovs restart`
@@ -163,6 +170,19 @@ With the OpFlex configuration in place, start and enable the neutron-opflex-agen
 
 `systemctl enable agent-ovs`
 
-
 `systemctl enable neutron-opflex-agent`
+
+
+### Step 8. Add iptable rule to allow VXLAN traffic on the compute nodes
+
+Edit /etc/rc.local and add the following line:
+
+`iptables -I INPUT -p udp -m multiport --dports 8472 -m comment --comment "vxlan" -m state --state NEW -j ACCEPT`
+
+Make sure the /etc/rc.d/rc.local is executable file, i.e. type
+
+`chmod u+x /etc/rc.d/rc.local`
+
+Reboot the compute nodes.
+
 
