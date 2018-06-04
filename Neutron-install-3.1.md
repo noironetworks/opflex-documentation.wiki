@@ -235,7 +235,7 @@ b) Edit the /etc/aim/aimctl.conf
 
 `compute04 = 1/11`
 
-c) Initialize the ÒaimÓ database using below commands:
+c) Initialize the aim database using below commands:
 
 `aimctl db-migration upgrade head`
 
