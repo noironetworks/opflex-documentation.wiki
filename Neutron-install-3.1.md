@@ -16,6 +16,8 @@ Disable the L3 service and default openvswitch agent on the Neutron server(s) us
 
 `aci-integration-module`
 
+`neutron-ml2-driver-apic`
+
 `acitoolkit  `
                  
 `apicapi`
